@@ -150,6 +150,8 @@ export function updateUITranslations() {
         safeLabelUpdate('uk-pension-label', lang.labels.pension_perc);
         safeLabelUpdate('uk-bik-label', lang.labels.benefits_bik);
         safeLabelUpdate('uk-bonus-list-label', lang.labels.extras);
+        safeLabelUpdate('uk-stud-loan-label', lang.labels.student_loan);
+        safeLabelUpdate('uk-postgrad-label', lang.labels.postgrad_loan);
 
         if (getEl('uk-horas-extra-label-ann')) safeLabelUpdate('uk-horas-extra-label-ann', lang.labels.ot_hours);
         if (getEl('uk-precio-extra-label-ann')) safeLabelUpdate('uk-precio-extra-label-ann', lang.labels.ot_rate);
@@ -168,6 +170,27 @@ export function updateUITranslations() {
         if (getEl('uk-cb-desc-label')) getEl('uk-cb-desc-label').textContent = lang.labels.children_desc;
         if (getEl('btn-uk-pension-before')) getEl('btn-uk-pension-before').textContent = lang.options.net_pay;
         if (getEl('btn-uk-pension-source')) getEl('btn-uk-pension-source').textContent = lang.options.relief_source;
+        if (getEl('opt-uk-sl-none')) getEl('opt-uk-sl-none').textContent = lang.options.none;
+        if (getEl('opt-uk-custom-code')) getEl('opt-uk-custom-code').textContent = lang.options.other_manual;
+        if (getEl('opt-uk-ewni')) getEl('opt-uk-ewni').textContent = lang.options.ewni;
+        if (getEl('opt-uk-sco')) getEl('opt-uk-sco').textContent = lang.options.scotland;
+
+        // NI Category Options
+        if (getEl('opt-ni-a')) getEl('opt-ni-a').textContent = lang.options.standard + " (A)";
+        if (getEl('opt-ni-b')) getEl('opt-ni-b').textContent = lang.options.reduced + " (B)";
+        if (getEl('opt-ni-c')) getEl('opt-ni-c').textContent = lang.options.over_pension + " (C)";
+        if (getEl('opt-ni-h')) getEl('opt-ni-h').textContent = lang.options.apprentice + " < 25 (H)";
+        if (getEl('opt-ni-j')) getEl('opt-ni-j').textContent = lang.options.deferred + " (J)";
+        if (getEl('opt-ni-m')) getEl('opt-ni-m').textContent = lang.options.under_21 + " (M)";
+        if (getEl('opt-ni-v')) getEl('opt-ni-v').textContent = lang.options.veterans + " (V)";
+        if (getEl('opt-ni-z')) getEl('opt-ni-z').textContent = lang.options.under_21 + " " + lang.options.deferred + " (Z)";
+
+        if (getEl('btn-uk-inside')) getEl('btn-uk-inside').textContent = lang.options.inside;
+        if (getEl('btn-uk-outside')) getEl('btn-uk-outside').textContent = lang.options.outside;
+        if (getEl('btn-uk-ir35-daily')) getEl('btn-uk-ir35-daily').textContent = lang.options.daily;
+        if (getEl('btn-uk-ir35-hourly')) getEl('btn-uk-ir35-hourly').textContent = lang.options.hourly;
+        if (getEl('btn-uk-1job')) getEl('btn-uk-1job').textContent = lang.options.job1;
+        if (getEl('btn-uk-2jobs')) getEl('btn-uk-2jobs').textContent = lang.options.jobs2plus;
 
         // Placeholders
         if (getEl('sp-annual-gross')) getEl('sp-annual-gross').placeholder = lang.placeholders.sp_annual;
@@ -178,12 +201,37 @@ export function updateUITranslations() {
         if (getEl('sp-dismissal-salary')) getEl('sp-dismissal-salary').placeholder = lang.placeholders.sp_dismissal_sal;
         if (getEl('sp-dismissal-years')) getEl('sp-dismissal-years').placeholder = lang.placeholders.sp_dismissal_years;
         if (getEl('sp-irpf-manual')) getEl('sp-irpf-manual').placeholder = lang.placeholders.manual_irpf;
+
         if (getEl('uk-annual-gross')) getEl('uk-annual-gross').placeholder = lang.placeholders.uk_annual;
         if (getEl('uk-monthly-gross')) getEl('uk-monthly-gross').placeholder = lang.placeholders.uk_monthly;
         if (getEl('uk-hourly-rate')) getEl('uk-hourly-rate').placeholder = lang.placeholders.uk_hourly_rate;
         if (getEl('uk-hourly-hours')) getEl('uk-hourly-hours').placeholder = lang.placeholders.uk_hourly_hours;
         if (getEl('uk-inverse-net')) getEl('uk-inverse-net').placeholder = lang.placeholders.uk_inverse;
+        if (getEl('uk-pro-taxcode-manual')) getEl('uk-pro-taxcode-manual').placeholder = lang.placeholders.uk_taxcode_manual;
         if (getEl('uk-ir35-rate')) getEl('uk-ir35-rate').placeholder = lang.placeholders.uk_ir35_rate;
+
+        // Advanced Placeholders UK
+        if (getEl('uk-pro-overtime-hours-ann')) getEl('uk-pro-overtime-hours-ann').placeholder = lang.placeholders.uk_ot_hours;
+        if (getEl('uk-pro-overtime-price-ann')) getEl('uk-pro-overtime-price-ann').placeholder = lang.placeholders.uk_ot_price;
+        if (getEl('uk-pro-overtime-hours-mon')) getEl('uk-pro-overtime-hours-mon').placeholder = lang.placeholders.uk_ot_hours;
+        if (getEl('uk-pro-overtime-price-mon')) getEl('uk-pro-overtime-price-mon').placeholder = lang.placeholders.uk_ot_price;
+        if (getEl('uk-pro-overtime-hours-hou')) getEl('uk-pro-overtime-hours-hou').placeholder = lang.placeholders.uk_ot_hours;
+        if (getEl('uk-pro-overtime-price-hou')) getEl('uk-pro-overtime-price-hou').placeholder = lang.placeholders.uk_ot_price;
+        if (getEl('uk-pro-overtime-hours-inv')) getEl('uk-pro-overtime-hours-inv').placeholder = lang.placeholders.uk_ot_hours;
+        if (getEl('uk-pro-overtime-price-inv')) getEl('uk-pro-overtime-price-inv').placeholder = lang.placeholders.uk_ot_price;
+        if (getEl('uk-umbrella-margin')) getEl('uk-umbrella-margin').placeholder = lang.placeholders.uk_umbrella_margin;
+        if (getEl('uk-business-expenses')) getEl('uk-business-expenses').placeholder = lang.placeholders.uk_expenses;
+        if (getEl('uk-redundancy-age')) getEl('uk-redundancy-age').placeholder = lang.placeholders.uk_redundancy_age;
+        if (getEl('uk-redundancy-years')) getEl('uk-redundancy-years').placeholder = lang.placeholders.uk_redundancy_years;
+        if (getEl('uk-redundancy-weekly')) getEl('uk-redundancy-weekly').placeholder = lang.placeholders.uk_redundancy_weekly;
+        if (getEl('uk-pro-pension')) getEl('uk-pro-pension').placeholder = lang.placeholders.uk_pension;
+        if (getEl('uk-pro-bik')) getEl('uk-pro-bik').placeholder = lang.placeholders.uk_bik;
+        if (getEl('uk-pro-children-count')) getEl('uk-pro-children-count').placeholder = lang.placeholders.uk_child_count;
+
+        // Botón Calcular
+        if (getEl('btn-calculate')) getEl('btn-calculate').textContent = lang.calc;
+        if (getEl('results-title-label')) getEl('results-title-label').textContent = lang.results_label;
+        if (getEl('label-net-total')) getEl('label-net-total').textContent = lang.net_result_label;
 
         // Ayudas
         const helpNotes = {
@@ -403,6 +451,8 @@ export function setupEventListeners() {
             return;
         }
         appState.adClickCount++;
+        localStorage.setItem('ad_click_count', appState.adClickCount);
+
         getEl('results-section')?.classList.remove('hidden');
         getEl('results-section')?.scrollIntoView({ behavior: 'smooth' });
         getEl('results-content')?.classList.add('hidden');
@@ -457,6 +507,7 @@ export function initApp() {
 
 export function activatePro(msg) {
     appState.isPro = true;
+    localStorage.setItem('user_is_pro', 'true');
     document.body.classList.add('is-pro');
     document.getElementById('pro-settings-container')?.classList.remove('hidden');
     document.getElementById('pro-upgrade-container')?.classList.add('hidden');
@@ -464,14 +515,19 @@ export function activatePro(msg) {
     if (msg) alert(msg);
 }
 
+export function deactivatePro() {
+    appState.isPro = false;
+    localStorage.removeItem('user_is_pro');
+    document.body.classList.remove('is-pro');
+    location.reload();
+}
+
 // Función Puente para Android
 window.setProStatus = function(isPremium) {
     if (isPremium) {
         activatePro("Suscripción PRO Activada");
     } else {
-        appState.isPro = false;
-        document.body.classList.remove('is-pro');
-        location.reload();
+        deactivatePro();
     }
 };
 
@@ -479,6 +535,7 @@ window.setCountry = setCountry;
 window.setMode = setMode;
 window.updateUITranslations = updateUITranslations;
 window.activatePro = activatePro;
+window.deactivatePro = deactivatePro;
 window.applyTheme = applyTheme;
 window.updatePagasUI = updatePagasUI;
 window.syncAllTogglesUI = syncAllTogglesUI;

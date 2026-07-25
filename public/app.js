@@ -1,6 +1,6 @@
 /**
  * DIRECTOR DE ORQUESTA (Centralizador de Módulos)
- * V5 - RECONEXIÓN DE TEXTOS Y DISEÑO UK
+ * V6 - BLINDAJE PRO PERSISTENTE Y REFINADO UK
  */
 
 import { appState } from './js/utils/state.js';
@@ -41,6 +41,7 @@ import {
     updateUITranslations,
     updatePagasUI,
     activatePro,
+    deactivatePro,
     syncAllTogglesUI
 } from './js/ui/ui-manager.js';
 
@@ -50,7 +51,7 @@ import { calculateUK } from './js/engines/uk/modes-uk.js';
 
 import './firebase-config.js';
 
-// --- CONEXIÓN GLOBAL (Para compatibilidad con index.html) ---
+// --- CONEXIÓN GLOBAL ---
 window.appState = appState;
 window.getEl = getEl;
 window.validateForm = validateForm;
@@ -79,6 +80,7 @@ window.setMode = setMode;
 window.updateUITranslations = updateUITranslations;
 window.updatePagasUI = updatePagasUI;
 window.activatePro = activatePro;
+window.deactivatePro = deactivatePro;
 window.syncAllTogglesUI = syncAllTogglesUI;
 
 window.processCalculation = function() {
@@ -105,15 +107,26 @@ function startApp() {
     const floatingCalc = getEl('floating-calc');
     if (floatingCalc) setupDraggable(floatingCalc);
 
-    // Carga de textos (Asegura que los banners tengan contenido)
+    // 1. Cargar textos primero
     updateUITranslations();
 
-    // Estado inicial
+    // 2. Si ya era PRO en localStorage, restaurar visualmente
+    if (appState.isPro) {
+        document.body.classList.add('is-pro');
+        getEl('pro-settings-container')?.classList.remove('hidden');
+        getEl('pro-upgrade-container')?.classList.add('hidden');
+        getEl('ad-banner-bottom')?.classList.add('hidden');
+    }
+
+    // 3. Estado inicial UI
     setCountry('spain');
     updatePagasUI();
-    // activatePro(); // <--- Comentado para fase de pruebas de anuncios
 
-    // Banners (Tras asegurar que hay texto)
+    // 4. Conectar botones de activación/desactivación específicos
+    getEl('btn-become-pro')?.addEventListener('click', () => activatePro("Modo PRO de cortesía activado"));
+    getEl('btn-undo-pro')?.addEventListener('click', () => deactivatePro());
+
+    // 5. Banners (Una vez el idioma está listo)
     checkTC();
     checkConsent();
 }

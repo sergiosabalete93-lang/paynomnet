@@ -834,98 +834,90 @@
                 <summary id="uk-advanced-label">Advanced / PRO</summary>
                 <div class="advanced-content">
                     <!-- PRO EXCLUSIVE FIELDS UK -->
-                    <div class="pro-fields-wrapper pro-item">
-                        <div class="input-group toggle-group">
-                            <label for="uk-pro-marriage" id="uk-marriage-label">Marriage Allowance <span class="help-icon" onclick="toggleHelp(event, 'h-uk-marriage')">?</span></label>
-                            <input type="checkbox" id="uk-pro-marriage" class="toggle-switch">
-                            <div id="h-uk-marriage" class="help-note"></div>
-                        </div>
-                        <div class="input-group toggle-group" style="margin-top:10px;">
-                            <label for="uk-pro-blind" id="uk-blind-label">Blind Person's Allowance <span class="help-icon" onclick="toggleHelp(event, 'h-uk-blind')">?</span></label>
-                            <input type="checkbox" id="uk-pro-blind" class="toggle-switch">
-                            <div id="h-uk-blind" class="help-note"></div>
-                        </div>
-                        <div class="input-group toggle-group" style="margin-top:10px; padding-top:10px; border-top: 1px dashed #ddd;">
-                            <label for="uk-pro-cb-toggle" id="uk-cb-toggle-label">Child Benefit Charge <span class="help-icon" onclick="toggleHelp(event, 'h-uk-child-benefit')">?</span></label>
-                            <input type="checkbox" id="uk-pro-cb-toggle" class="toggle-switch">
-                            <div id="h-uk-child-benefit" class="help-note"></div>
-                        </div>
-                        <div id="wrapper-uk-cb-count" class="input-group hidden" style="margin-top:10px;">
-                            <label for="uk-pro-children-count" id="uk-children-cb-label">Number of Children</label>
-                            <div style="display:flex; gap:10px; align-items:center;">
-                                <input type="number" step="any" id="uk-pro-children-count" class="input-field pro-input" placeholder="0" style="width:100px;">
-                                <span style="font-size:10px;" id="uk-cb-desc-label">receiving benefit</span>
-                            </div>
+                    <div class="input-group toggle-group">
+                        <label for="uk-pro-marriage" id="uk-marriage-label">Marriage Allowance <span class="help-icon" onclick="toggleHelp(event, 'h-uk-marriage')">?</span></label>
+                        <input type="checkbox" id="uk-pro-marriage" class="toggle-switch">
+                        <div id="h-uk-marriage" class="help-note"></div>
+                    </div>
+                    <div class="input-group toggle-group" style="margin-top:10px;">
+                        <label for="uk-pro-blind" id="uk-blind-label">Blind Person's Allowance <span class="help-icon" onclick="toggleHelp(event, 'h-uk-blind')">?</span></label>
+                        <input type="checkbox" id="uk-pro-blind" class="toggle-switch">
+                        <div id="h-uk-blind" class="help-note"></div>
+                    </div>
+                    <div class="input-group toggle-group" style="margin-top:10px; padding-top:10px; border-top: 1px dashed #ddd;">
+                        <label for="uk-pro-cb-toggle" id="uk-cb-toggle-label">Child Benefit Charge <span class="help-icon" onclick="toggleHelp(event, 'h-uk-child-benefit')">?</span></label>
+                        <input type="checkbox" id="uk-pro-cb-toggle" class="toggle-switch">
+                        <div id="h-uk-child-benefit" class="help-note"></div>
+                    </div>
+                    <div id="wrapper-uk-cb-count" class="input-group hidden" style="margin-top:10px;">
+                        <label for="uk-pro-children-count" id="uk-children-cb-label">Number of Children</label>
+                        <div style="display:flex; gap:10px; align-items:center;">
+                            <input type="number" step="any" id="uk-pro-children-count" class="input-field pro-input" placeholder="0" style="width:100px;">
+                            <span style="font-size:10px;" id="uk-cb-desc-label">receiving benefit</span>
                         </div>
                     </div>
 
 
-                    <div class="pro-fields-wrapper pro-item">
-                        <div class="input-group">
-                            <label for="uk-region-select" id="uk-region-label">Tax Region</label>
-                            <select id="uk-region-select" class="dropdown-select">
-                                <option value="rUK" id="opt-uk-ewni">England / Wales / NI</option>
-                                <option value="SCO" id="opt-uk-sco">Scotland</option>
+                    <div class="input-group">
+                        <label for="uk-region-select" id="uk-region-label">Tax Region</label>
+                        <select id="uk-region-select" class="dropdown-select">
+                            <option value="rUK" id="opt-uk-ewni">England / Wales / NI</option>
+                            <option value="SCO" id="opt-uk-sco">Scotland</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="uk-pro-ni-letter" id="uk-ni-cat-label">NI Category <span class="help-icon" onclick="toggleHelp(event, 'h-uk-ni-letter')">?</span></label>
+                        <select id="uk-pro-ni-letter" class="dropdown-select">
+                            <option value="A" id="opt-ni-a">Standard (A)</option>
+                            <option value="B" id="opt-ni-b">Reduced Rate (B)</option>
+                            <option value="C" id="opt-ni-c">Over State Pension (C)</option>
+                            <option value="H" id="opt-ni-h">Apprentice < 25 (H)</option>
+                            <option value="J" id="opt-ni-j">Deferred (J)</option>
+                            <option value="M" id="opt-ni-m">Under 21 (M)</option>
+                            <option value="V" id="opt-ni-v">Veterans (V)</option>
+                            <option value="Z" id="opt-ni-z">Under 21 Deferred (Z)</option>
+                        </select>
+                        <div id="h-uk-ni-letter" class="help-note"></div>
+                    </div>
+
+
+                    <div class="input-group">
+                        <span class="sub-label" id="uk-jobs-label">Jobs / Empleos <span class="help-icon" onclick="toggleHelp(event, 'h-uk-jobs')">?</span></span>
+                        <div class="frequency-toggle">
+                            <button class="btn-toggle-uk" onclick="setUKToggle(event, 'jobs', '1')" id="btn-uk-1job">1 Job</button>
+                            <button class="btn-toggle-uk" onclick="setUKToggle(event, 'jobs', '2')" id="btn-uk-2jobs">2+ Jobs</button>
+                        </div>
+                        <div id="h-uk-jobs" class="help-note"></div>
+                    </div>
+                    <div class="input-group">
+                        <label for="uk-pro-taxcode-select" id="uk-tax-code-label">Tax Code <span class="help-icon" onclick="toggleHelp(event, 'h-uk-taxcode')">?</span></label>
+                        <div style="display:flex; flex-direction: column; gap:5px;">
+                            <select id="uk-pro-taxcode-select" class="dropdown-select">
+                                <option value="1257L">1257L (Standard)</option>
+                                <option value="BR">BR (Flat 20%)</option>
+                                <option value="D0">D0 (Flat 40%)</option>
+                                <option value="D1">D1 (Flat 45%)</option>
+                                <option value="NT">NT (No Tax)</option>
+                                <option value="custom" id="opt-uk-custom-code">Other / Manual...</option>
                             </select>
+                            <input type="text" id="uk-pro-taxcode-manual" class="input-field pro-input hidden" placeholder="e.g. S1257L" aria-label="Manual tax code">
                         </div>
-                        <div class="input-group">
-                            <label for="uk-pro-ni-letter" id="uk-ni-cat-label">NI Category <span class="help-icon" onclick="toggleHelp(event, 'h-uk-ni-letter')">?</span></label>
-                            <select id="uk-pro-ni-letter" class="dropdown-select">
-                                <option value="A" id="opt-ni-a">Standard (A)</option>
-                                <option value="B" id="opt-ni-b">Reduced Rate (B)</option>
-                                <option value="C" id="opt-ni-c">Over State Pension (C)</option>
-                                <option value="H" id="opt-ni-h">Apprentice < 25 (H)</option>
-                                <option value="J" id="opt-ni-j">Deferred (J)</option>
-                                <option value="M" id="opt-ni-m">Under 21 (M)</option>
-                                <option value="V" id="opt-ni-v">Veterans (V)</option>
-                                <option value="Z" id="opt-ni-z">Under 21 Deferred (Z)</option>
-                            </select>
-                            <div id="h-uk-ni-letter" class="help-note"></div>
-                        </div>
+                        <div id="h-uk-taxcode" class="help-note"></div>
                     </div>
 
-
-                    <div class="pro-fields-wrapper pro-item">
-                        <div class="input-group">
-                            <span class="sub-label" id="uk-jobs-label">Jobs / Empleos <span class="help-icon" onclick="toggleHelp(event, 'h-uk-jobs')">?</span></span>
-                            <div class="frequency-toggle">
-                                <button class="btn-toggle-uk" onclick="setUKToggle(event, 'jobs', '1')" id="btn-uk-1job">1 Job</button>
-                                <button class="btn-toggle-uk" onclick="setUKToggle(event, 'jobs', '2')" id="btn-uk-2jobs">2+ Jobs</button>
-                            </div>
-                            <div id="h-uk-jobs" class="help-note"></div>
+                    <div class="input-group">
+                        <label for="uk-pro-pension" id="uk-pension-label">Pension (%) <span class="help-icon" onclick="toggleHelp(event, 'h-uk-pension')">?</span></label>
+                        <input type="number" step="any" id="uk-pro-pension" class="input-field pro-input" placeholder="e.g. 5">
+                        <div class="frequency-toggle" style="margin-top:5px">
+                            <button class="btn-toggle-uk active" onclick="setUKToggle(event, 'pension-type', 'before')" style="font-size:10px" id="btn-uk-pension-before">Net Pay (Before Tax)</button>
+                            <button class="btn-toggle-uk" onclick="setUKToggle(event, 'pension-type', 'source')" style="font-size:10px" id="btn-uk-pension-source">Relief at Source</button>
                         </div>
-                        <div class="input-group">
-                            <label for="uk-pro-taxcode-select" id="uk-tax-code-label">Tax Code <span class="help-icon" onclick="toggleHelp(event, 'h-uk-taxcode')">?</span></label>
-                            <div style="display:flex; flex-direction: column; gap:5px;">
-                                <select id="uk-pro-taxcode-select" class="dropdown-select">
-                                    <option value="1257L">1257L (Standard)</option>
-                                    <option value="BR">BR (Flat 20%)</option>
-                                    <option value="D0">D0 (Flat 40%)</option>
-                                    <option value="D1">D1 (Flat 45%)</option>
-                                    <option value="NT">NT (No Tax)</option>
-                                    <option value="custom" id="opt-uk-custom-code">Other / Manual...</option>
-                                </select>
-                                <input type="text" id="uk-pro-taxcode-manual" class="input-field pro-input hidden" placeholder="e.g. S1257L" aria-label="Manual tax code">
-                            </div>
-                            <div id="h-uk-taxcode" class="help-note"></div>
-                        </div>
+                        <div id="h-uk-pension" class="help-note"></div>
                     </div>
-
-                    <div class="pro-fields-wrapper pro-item">
-                        <div class="input-group">
-                            <label for="uk-pro-pension" id="uk-pension-label">Pension (%) <span class="help-icon" onclick="toggleHelp(event, 'h-uk-pension')">?</span></label>
-                            <input type="number" step="any" id="uk-pro-pension" class="input-field pro-input" placeholder="e.g. 5">
-                            <div class="frequency-toggle" style="margin-top:5px">
-                                <button class="btn-toggle-uk active" onclick="setUKToggle(event, 'pension-type', 'before')" style="font-size:10px" id="btn-uk-pension-before">Net Pay (Before Tax)</button>
-                                <button class="btn-toggle-uk" onclick="setUKToggle(event, 'pension-type', 'source')" style="font-size:10px" id="btn-uk-pension-source">Relief at Source</button>
-                            </div>
-                            <div id="h-uk-pension" class="help-note"></div>
-                        </div>
-                        <div class="input-group">
-                            <label for="uk-pro-bik" id="uk-bik-label">Benefits (BIK) <span class="help-icon" onclick="toggleHelp(event, 'h-uk-bik')">?</span></label>
-                            <input type="number" step="any" id="uk-pro-bik" class="input-field pro-input" placeholder="P11D value">
-                            <div id="h-uk-bik" class="help-note"></div>
-                        </div>
+                    <div class="input-group">
+                        <label for="uk-pro-bik" id="uk-bik-label">Benefits (BIK) <span class="help-icon" onclick="toggleHelp(event, 'h-uk-bik')">?</span></label>
+                        <input type="number" step="any" id="uk-pro-bik" class="input-field pro-input" placeholder="P11D value">
+                        <div id="h-uk-bik" class="help-note"></div>
                     </div>
 
 
@@ -938,21 +930,19 @@
                         <div id="h-uk-bonus" class="help-note"></div>
                     </div>
 
-                    <div class="pro-fields-wrapper pro-item" style="margin-top: 10px;">
-                        <div class="input-group">
-                            <label for="uk-pro-student-loan" id="uk-stud-loan-label">Student Loan</label>
-                            <select id="uk-pro-student-loan" class="dropdown-select">
-                                <option value="none" id="opt-uk-sl-none">None</option>
-                                <option value="plan1">Plan 1</option>
-                                <option value="plan2">Plan 2</option>
-                                <option value="plan4">Plan 4 (Scottish)</option>
-                                <option value="plan5">Plan 5</option>
-                            </select>
-                        </div>
-                        <div class="input-group toggle-group" style="padding: 10px 0;">
-                            <label for="uk-pro-postgrad" id="uk-postgrad-label">Postgraduate Loan</label>
-                            <input type="checkbox" id="uk-pro-postgrad" class="toggle-switch">
-                        </div>
+                    <div class="input-group">
+                        <label for="uk-pro-student-loan" id="uk-stud-loan-label">Student Loan</label>
+                        <select id="uk-pro-student-loan" class="dropdown-select">
+                            <option value="none" id="opt-uk-sl-none">None</option>
+                            <option value="plan1">Plan 1</option>
+                            <option value="plan2">Plan 2</option>
+                            <option value="plan4">Plan 4 (Scottish)</option>
+                            <option value="plan5">Plan 5</option>
+                        </select>
+                    </div>
+                    <div class="input-group toggle-group" style="padding: 10px 0;">
+                        <label for="uk-pro-postgrad" id="uk-postgrad-label">Postgraduate Loan</label>
+                        <input type="checkbox" id="uk-pro-postgrad" class="toggle-switch">
                     </div>
                 </div>
             </details>

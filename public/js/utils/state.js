@@ -5,8 +5,8 @@ export const appState = {
     language: 'es',
     country: null,
     mode: null,
-    isPro: false,
-    adClickCount: 0,
+    isPro: localStorage.getItem('user_is_pro') === 'true',
+    adClickCount: parseInt(localStorage.getItem('ad_click_count')) || 0,
     interstitialId: 'ca-app-pub-3940256099942544/1033173712',
     spToggles: {
         disability: null,
