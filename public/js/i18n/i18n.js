@@ -27,7 +27,7 @@ export const i18n = {
         pro_alert: "Esta función requiere el Modo PRO activado.",
         bruto: "Sueldo",
         ss: "Seguridad Social",
-        irpf: "IRPF",
+        irpf: "Retención",
         neto: "Neto",
         extras: "Extras/Bonus",
         ot_res: "Horas Extra",

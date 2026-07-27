@@ -24,6 +24,7 @@ export const appState = {
         'hourly-monthly-base': 'full',
         'pension-type': 'before',
         dynamicBonus: [],
+        dynamicDeductions: [],
         'jobs': '1',
         'holiday-prorated': false,
         'ir35-type': null,

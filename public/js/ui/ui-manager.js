@@ -120,6 +120,10 @@ export function updateUITranslations() {
         safeLabelUpdate('sp-horas-extra-label-inv', lang.labels.ot_hours);
         safeLabelUpdate('sp-precio-extra-label-inv', lang.labels.ot_price);
 
+        if (getEl('sp-especie-list-label')) safeLabelUpdate('sp-especie-list-label', lang.labels.cotiza);
+        if (getEl('sp-bonus-list-label')) safeLabelUpdate('sp-bonus-list-label', lang.extras);
+        if (getEl('sp-otros-imp-label')) safeLabelUpdate('sp-otros-imp-label', lang.other_deductions);
+
         if (getEl('sp-pagas-pro-label')) getEl('sp-pagas-pro-label').textContent = lang.labels.pagas_prorrateadas;
         if (getEl('sp-pagas-pro-label-mon')) getEl('sp-pagas-pro-label-mon').textContent = lang.labels.pagas_prorrateadas;
         if (getEl('sp-pagas-pro-label-hou')) getEl('sp-pagas-pro-label-hou').textContent = lang.labels.pagas_prorrateadas;
@@ -149,9 +153,14 @@ export function updateUITranslations() {
         safeLabelUpdate('uk-tax-code-label', lang.labels.tax_code);
         safeLabelUpdate('uk-pension-label', lang.labels.pension_perc);
         safeLabelUpdate('uk-bik-label', lang.labels.benefits_bik);
-        safeLabelUpdate('uk-bonus-list-label', lang.labels.extras);
+        safeLabelUpdate('uk-bonus-list-label', lang.extras);
+        safeLabelUpdate('uk-deductions-list-label', lang.other_deductions);
         safeLabelUpdate('uk-stud-loan-label', lang.labels.student_loan);
         safeLabelUpdate('uk-postgrad-label', lang.labels.postgrad_loan);
+        safeLabelUpdate('uk-region-label', lang.labels.tax_region);
+        safeLabelUpdate('uk-jobs-label', lang.labels.jobs);
+        safeLabelUpdate('uk-umbrella-label', lang.labels.umbrella_margin);
+        safeLabelUpdate('uk-expenses-label', lang.labels.expenses);
 
         if (getEl('uk-horas-extra-label-ann')) safeLabelUpdate('uk-horas-extra-label-ann', lang.labels.ot_hours);
         if (getEl('uk-precio-extra-label-ann')) safeLabelUpdate('uk-precio-extra-label-ann', lang.labels.ot_rate);

@@ -121,7 +121,13 @@ export function performSpainCalculations(annualGross, pagas) {
         if (b.exento) {
             nonTaxableAnnualSum += annualAmt;
         } else {
-            if (b.irpf) totalTaxableAnnual += annualAmt;
+            if (b.irpf) {
+                totalTaxableAnnual += annualAmt;
+            } else {
+                // Si no tributa IRPF, se suma al neto directamente (como exento)
+                nonTaxableAnnualSum += annualAmt;
+            }
+
             if (b.ss) {
                 ssTaxableAnnual += annualAmt;
                 bonusCashAnnualSum += annualAmt;

@@ -944,6 +944,14 @@
                         <label for="uk-pro-postgrad" id="uk-postgrad-label">Postgraduate Loan</label>
                         <input type="checkbox" id="uk-pro-postgrad" class="toggle-switch">
                     </div>
+
+                    <div class="pro-item" style="border-top: 1px solid #eee; padding-top: 10px; margin-top: 10px;">
+                        <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <h3 id="uk-deductions-list-label" style="font-weight: bold; font-size: 14px; margin: 0;">Other Deductions (£/mo) <span class="help-icon" onclick="toggleHelp(event, 'h-extra-tax')">?</span></h3>
+                            <button class="btn-dis" style="width:30px; height:30px; font-weight:bold;" onclick="addExtraItem('uk', 'deduction')">+</button>
+                        </div>
+                        <div id="uk-deductions-dynamic-list"></div>
+                    </div>
                 </div>
             </details>
         </section>

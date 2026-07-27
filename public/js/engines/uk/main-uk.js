@@ -21,11 +21,16 @@ export function performUKCalculations(annual, periods = 12) {
     const holidayProrated = getEl('uk-holiday-prorated')?.checked;
     const holidayPayAnnual = holidayProrated ? annual * 0.1207 : 0;
 
-    let taxableBonusAnnual = otAmountAnnual;
-    let nonTaxableBonusAnnual = 0;
+    // Bases diferenciadas para Bonus
+    let taxBonusAnnual = otAmountAnnual;
+    let niBonusAnnual = otAmountAnnual;
+    let totalCashBonusAnnual = 0;
+
     appState.ukToggles.dynamicBonus.forEach(b => {
-        if (b.irpf) taxableBonusAnnual += b.amount * 12;
-        else nonTaxableBonusAnnual += b.amount * 12;
+        const amt = b.amount * 12;
+        totalCashBonusAnnual += amt;
+        if (b.irpf) taxBonusAnnual += amt;
+        if (b.ss) niBonusAnnual += amt;
     });
 
     const taxCodeSelect = getEl('uk-pro-taxcode-select')?.value;
@@ -33,10 +38,12 @@ export function performUKCalculations(annual, periods = 12) {
     const taxCode = taxCodeSelect === 'custom' ? taxCodeManual : taxCodeSelect;
     const niLetter = getEl('uk-pro-ni-letter')?.value || "A";
 
-    const totalIncome = annual + holidayPayAnnual + taxableBonusAnnual;
+    const taxIncome = annual + holidayPayAnnual + taxBonusAnnual;
+    const niIncome = annual + holidayPayAnnual + niBonusAnnual;
+    const totalGrossForNet = annual + holidayPayAnnual + totalCashBonusAnnual;
 
     // 4. Pension Logic (Standard Auto-enrolment basis: £6,240 - £50,270)
-    let pensionBase = Math.max(0, Math.min(totalIncome, 50270) - 6240);
+    let pensionBase = Math.max(0, Math.min(taxIncome, 50270) - 6240);
     const pensionAnnual = pensionBase * (pPerc / 100);
 
     // 5. NI Calculation (2025/26 Rates)
@@ -49,14 +56,14 @@ export function performUKCalculations(annual, periods = 12) {
     else if (niLetter === "J" || niLetter === "Z") { niRateMain = 0.02; niRateHigher = 0.02; }
     else if (niLetter === "M" || niLetter === "H") { niRateMain = 0; niRateHigher = 0.02; }
 
-    if (totalIncome > 12570) {
-        ni = (Math.min(totalIncome, 50270) - 12570) * niRateMain;
-        if (totalIncome > 50270) ni += (totalIncome - 50270) * niRateHigher;
+    if (niIncome > 12570) {
+        ni = (Math.min(niIncome, 50270) - 12570) * niRateMain;
+        if (niIncome > 50270) ni += (niIncome - 50270) * niRateHigher;
     }
 
     // Employer NI (2025/26: 15% above £5,000)
     let erNiRate = (niLetter === "M" || niLetter === "H" || niLetter === "V") ? 0 : 0.15;
-    let employerNi = Math.max(0, (totalIncome - 5000) * erNiRate);
+    let employerNi = Math.max(0, (niIncome - 5000) * erNiRate);
 
     // 6. Income Tax
     let allowance = 12570;
@@ -71,9 +78,9 @@ export function performUKCalculations(annual, periods = 12) {
         else if (taxCode === "BR" || taxCode === "D0") allowance = 0;
         else if (taxCode === "NT") allowance = 999999;
     }
-    if (totalIncome > 100000) allowance = Math.max(0, allowance - (totalIncome - 100000) / 2);
+    if (taxIncome > 100000) allowance = Math.max(0, allowance - (taxIncome - 100000) / 2);
 
-    let taxableAmount = Math.max(0, totalIncome + bik - allowance);
+    let taxableAmount = Math.max(0, taxIncome + bik - allowance);
     if (pType === 'before') taxableAmount = Math.max(0, taxableAmount - pensionAnnual);
 
     let tax = 0;
@@ -97,8 +104,8 @@ export function performUKCalculations(annual, periods = 12) {
         }
     }
 
-    // Student Loans
-    let slBase = totalIncome;
+    // Student Loans (Usually based on NIable pay)
+    let slBase = niIncome;
     let studentLoan = 0;
     const slPlan = getEl('uk-pro-student-loan')?.value;
     if (slPlan === "plan1" && slBase > 24990) studentLoan += (slBase - 24990) * 0.09;
@@ -107,6 +114,10 @@ export function performUKCalculations(annual, periods = 12) {
     else if (slPlan === "plan5" && slBase > 25000) studentLoan += (slBase - 25000) * 0.09;
     if (getEl('uk-pro-postgrad')?.checked && slBase > 21000) studentLoan += (slBase - 21000) * 0.06;
 
-    let net = totalIncome + nonTaxableBonusAnnual - tax - ni - pensionAnnual - studentLoan;
-    return { tax, ni, employerNi, pension: pensionAnnual, studentLoan, net, bonusTotalMonthly: (taxableBonusAnnual+nonTaxableBonusAnnual)/12, holidayPayMonthly: holidayPayAnnual / periods };
+    // Deducciones Netas (Otras Deducciones)
+    let extraDeductionsTotal = 0;
+    appState.ukToggles.dynamicDeductions.forEach(d => extraDeductionsTotal += d.amount * periods);
+
+    let net = totalGrossForNet - tax - ni - pensionAnnual - studentLoan - extraDeductionsTotal;
+    return { tax, ni, employerNi, pension: pensionAnnual, studentLoan, net, bonusTotalMonthly: totalCashBonusAnnual/periods, holidayPayMonthly: holidayPayAnnual / periods };
 }

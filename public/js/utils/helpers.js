@@ -9,6 +9,7 @@ import { appState } from './state.js';
 export function getEl(id) {
     return document.getElementById(id);
 }
+window.getEl = getEl;
 
 export function parseSafe(id) {
     const el = getEl(id);
@@ -25,6 +26,7 @@ export function parseSafe(id) {
     }
     return parseFloat(val) || 0;
 }
+window.parseSafe = parseSafe;
 
 export function validateForm() {
     let isValid = true;
@@ -97,11 +99,13 @@ export function validateForm() {
     if (!isValid && errors.length > 0) errors[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
     return isValid;
 }
+window.validateForm = validateForm;
 
 export function resetToDefaultMode() {
     const btn = document.getElementById('btn-mode-annual');
     if (btn) btn.click();
 }
+window.resetToDefaultMode = resetToDefaultMode;
 
 export function toggleHelp(event, id) {
     if (event) event.stopPropagation();
@@ -109,11 +113,13 @@ export function toggleHelp(event, id) {
     if (!el || !el.textContent || el.textContent.trim() === "") return;
     el.classList.toggle('visible');
 }
+window.toggleHelp = toggleHelp;
 
 export function updateEspecieVal(id, val) {
     const e = appState.spToggles.dynamicEspecie.find(x => x.id === id);
     if (e) e.amount = parseFloat(val) || 0;
 }
+window.updateEspecieVal = updateEspecieVal;
 
 export function setSpainPagas(event, val) {
     if (event) {
@@ -131,21 +137,25 @@ export function setSpainPagas(event, val) {
     }
     if (window.updatePagasUI) window.updatePagasUI();
 }
+window.setSpainPagas = setSpainPagas;
 
 export function setSpainProrrateadas(val) {
     appState.spToggles.pagas_prorrateadas = parseInt(val);
     if (window.updatePagasUI) window.updatePagasUI();
 }
+window.setSpainProrrateadas = setSpainProrrateadas;
 
 export function toggleRatesConfig() {
     const el = getEl('sp-rates-config');
     if (el) el.classList.toggle('hidden');
 }
+window.toggleRatesConfig = toggleRatesConfig;
 
 export function toggleBasesConfig() {
     const el = getEl('sp-bases-config');
     if (el) el.classList.toggle('hidden');
 }
+window.toggleBasesConfig = toggleBasesConfig;
 
 export function addExtraItem(country, type, suffix) {
     const target = country === 'sp' ? appState.spToggles : appState.ukToggles;
@@ -162,10 +172,11 @@ export function addExtraItem(country, type, suffix) {
         }
     } else if (type === 'deduction') {
         const id = Date.now();
-        if (country === 'sp') appState.spToggles.dynamicDeductions.push({ id, amount: 0 });
+        target.dynamicDeductions.push({ id, amount: 0 });
     }
-    renderDynamicLists();
+    if (window.renderDynamicLists) window.renderDynamicLists();
 }
+window.addExtraItem = addExtraItem;
 
 export function removeExtraItem(type, id, country = 'sp') {
     const target = country === 'sp' ? appState.spToggles : appState.ukToggles;
@@ -173,24 +184,30 @@ export function removeExtraItem(type, id, country = 'sp') {
         target.dynamicBonus = target.dynamicBonus.filter(b => b.id !== id);
     } else if (type === 'especie' && country === 'sp') {
         appState.spToggles.dynamicEspecie = appState.spToggles.dynamicEspecie.filter(e => e.id !== id);
-    } else if (type === 'deduction' && country === 'sp') {
-        appState.spToggles.dynamicDeductions = appState.spToggles.dynamicDeductions.filter(d => d.id !== id);
+    } else if (type === 'deduction') {
+        target.dynamicDeductions = target.dynamicDeductions.filter(d => d.id !== id);
     } else if (type === 'ot' && country === 'sp') {
         appState.spToggles.dynamicOT = appState.spToggles.dynamicOT.filter(o => o.id !== id);
     }
-    renderDynamicLists();
+    if (window.renderDynamicLists) window.renderDynamicLists();
 }
+window.removeExtraItem = removeExtraItem;
 
 export function renderDynamicLists() {
+    // Estilo común para arreglar desbordamiento en móviles
+    const flexContainerStyle = "display:flex; gap:10px; margin-top:5px; align-items:center;";
+    const inputStyle = "flex:1; padding:10px; min-width:0; width:100%; box-sizing:border-box;";
+    const deleteBtnStyle = "width:40px; height:40px; flex-shrink:0; padding:0; display:flex; align-items:center; justify-content:center; font-size:18px;";
+
     const especieListSp = getEl('sp-especie-dynamic-list');
     if (especieListSp) {
         especieListSp.innerHTML = '';
         appState.spToggles.dynamicEspecie.forEach(e => {
             const div = document.createElement('div');
-            div.style = "display:flex; gap:10px; margin-top:5px;";
+            div.style = flexContainerStyle;
             div.innerHTML = `
-                <input type="number" step="any" class="input-field" style="flex:1; padding:5px;" placeholder="Importe especie" value="${e.amount}" onchange="updateEspecieVal(${e.id}, this.value)">
-                <button class="btn-danger" style="width:30px; padding:0;" onclick="removeExtraItem('especie', ${e.id}, 'sp')">×</button>
+                <input type="number" step="any" class="input-field" style="${inputStyle}" placeholder="Importe especie" value="${e.amount}" onchange="updateEspecieVal(${e.id}, this.value)">
+                <button class="btn-danger" style="${deleteBtnStyle}" onclick="removeExtraItem('especie', ${e.id}, 'sp')">×</button>
             `;
             especieListSp.appendChild(div);
         });
@@ -203,14 +220,14 @@ export function renderDynamicLists() {
             const div = document.createElement('div');
             div.style = "background: rgba(255,255,255,0.5); padding: 10px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #eee;";
             div.innerHTML = `
-                <div style="display:flex; gap:10px; margin-bottom:5px;">
-                    <input type="number" step="any" class="input-field" style="flex:1; padding:5px;" placeholder="Importe" value="${b.amount}" onchange="updateBonusVal('sp', ${b.id}, 'amount', this.value)">
-                    <button class="btn-danger" style="width:30px; padding:0;" onclick="removeExtraItem('bonus', ${b.id}, 'sp')">×</button>
+                <div style="${flexContainerStyle}">
+                    <input type="number" step="any" class="input-field" style="${inputStyle}" placeholder="Importe" value="${b.amount}" onchange="updateBonusVal('sp', ${b.id}, 'amount', this.value)">
+                    <button class="btn-danger" style="${deleteBtnStyle}" onclick="removeExtraItem('bonus', ${b.id}, 'sp')">×</button>
                 </div>
-                <div style="display:flex; flex-wrap:wrap; gap:5px; font-size:10px;">
-                    <label><input type="checkbox" ${b.exento ? 'checked' : ''} onchange="updateBonusVal('sp', ${b.id}, 'exento', this.checked)"> Exento (Dietas)</label>
-                    <label><input type="checkbox" ${b.irpf && !b.exento ? 'checked' : ''} ${b.exento ? 'disabled' : ''} onchange="updateBonusVal('sp', ${b.id}, 'irpf', this.checked)"> IRPF</label>
-                    <label><input type="checkbox" ${b.ss && !b.exento ? 'checked' : ''} ${b.exento ? 'disabled' : ''} onchange="updateBonusVal('sp', ${b.id}, 'ss', this.checked)"> SS</label>
+                <div style="display:flex; flex-wrap:wrap; gap:10px; font-size:11px; margin-top:5px;">
+                    <label style="display:flex; align-items:center; gap:5px;"><input type="checkbox" ${b.exento ? 'checked' : ''} onchange="updateBonusVal('sp', ${b.id}, 'exento', this.checked)"> Exento</label>
+                    <label style="display:flex; align-items:center; gap:5px;"><input type="checkbox" ${b.irpf && !b.exento ? 'checked' : ''} ${b.exento ? 'disabled' : ''} onchange="updateBonusVal('sp', ${b.id}, 'irpf', this.checked)"> IRPF</label>
+                    <label style="display:flex; align-items:center; gap:5px;"><input type="checkbox" ${b.ss && !b.exento ? 'checked' : ''} ${b.exento ? 'disabled' : ''} onchange="updateBonusVal('sp', ${b.id}, 'ss', this.checked)"> SS</label>
                 </div>
             `;
             bonusListSp.appendChild(div);
@@ -219,19 +236,18 @@ export function renderDynamicLists() {
 
     const bonusListUK = getEl('uk-bonus-dynamic-list');
     if (bonusListUK) {
-        const lang = i18n[appState.language];
         bonusListUK.innerHTML = '';
         appState.ukToggles.dynamicBonus.forEach(b => {
             const div = document.createElement('div');
             div.style = "background: rgba(255,255,255,0.5); padding: 10px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #eee;";
             div.innerHTML = `
-                <div style="display:flex; gap:10px; margin-bottom:5px;">
-                    <input type="number" step="any" class="input-field" style="flex:1; padding:5px;" placeholder="Amount" value="${b.amount}" onchange="updateBonusVal('uk', ${b.id}, 'amount', this.value)">
-                    <button class="btn-danger" style="width:30px; padding:0;" onclick="removeExtraItem('bonus', ${b.id}, 'uk')">×</button>
+                <div style="${flexContainerStyle}">
+                    <input type="number" step="any" class="input-field" style="${inputStyle}" placeholder="Amount" value="${b.amount}" onchange="updateBonusVal('uk', ${b.id}, 'amount', this.value)">
+                    <button class="btn-danger" style="${deleteBtnStyle}" onclick="removeExtraItem('bonus', ${b.id}, 'uk')">×</button>
                 </div>
-                <div style="display:flex; flex-wrap:wrap; gap:5px; font-size:10px;">
-                    <label><input type="checkbox" ${b.irpf ? 'checked' : ''} onchange="updateBonusVal('uk', ${b.id}, 'irpf', this.checked)"> Retención</label>
-                    <label><input type="checkbox" ${b.ss ? 'checked' : ''} onchange="updateBonusVal('uk', ${b.id}, 'ss', this.checked)"> NI</label>
+                <div style="display:flex; flex-wrap:wrap; gap:10px; font-size:11px; margin-top:5px;">
+                    <label style="display:flex; align-items:center; gap:5px;"><input type="checkbox" ${b.irpf ? 'checked' : ''} onchange="updateBonusVal('uk', ${b.id}, 'irpf', this.checked)"> Tax</label>
+                    <label style="display:flex; align-items:center; gap:5px;"><input type="checkbox" ${b.ss ? 'checked' : ''} onchange="updateBonusVal('uk', ${b.id}, 'ss', this.checked)"> NI</label>
                 </div>
             `;
             bonusListUK.appendChild(div);
@@ -245,46 +261,54 @@ export function renderDynamicLists() {
             otList.innerHTML = '';
             appState.spToggles.dynamicOT.filter(o => o.suffix === s).forEach(o => {
                 const div = document.createElement('div');
-                div.style = "display:flex; gap:10px; margin-top:5px;";
+                div.style = flexContainerStyle;
                 div.innerHTML = `
-                    <input type="number" step="any" class="input-field" style="flex:1; padding:5px;" placeholder="Plus extra" value="${o.amount}" onchange="updateOTVal(${o.id}, this.value)">
-                    <button class="btn-danger" style="width:30px; padding:0;" onclick="removeExtraItem('ot', ${o.id}, 'sp')">×</button>
+                    <input type="number" step="any" class="input-field" style="${inputStyle}" placeholder="Plus extra" value="${o.amount}" onchange="updateOTVal(${o.id}, this.value)">
+                    <button class="btn-danger" style="${deleteBtnStyle}" onclick="removeExtraItem('ot', ${o.id}, 'sp')">×</button>
                 `;
                 otList.appendChild(div);
             });
         }
     });
 
-    const deductionsList = getEl('sp-deductions-dynamic-list');
-    if (deductionsList) {
-        deductionsList.innerHTML = '';
-        appState.spToggles.dynamicDeductions.forEach(d => {
-            const div = document.createElement('div');
-            div.style = "display:flex; gap:10px; margin-top:5px;";
-            div.innerHTML = `
-                <input type="number" step="any" class="input-field" style="flex:1; padding:5px;" placeholder="Importe deducción" value="${d.amount}" onchange="updateDeductionVal(${d.id}, this.value)">
-                <button class="btn-danger" style="width:30px; padding:0;" onclick="removeExtraItem('deduction', ${d.id}, 'sp')">×</button>
-            `;
-            deductionsList.appendChild(div);
-        });
-    }
+    ['sp', 'uk'].forEach(country => {
+        const listEl = getEl(`${country === 'sp' ? 'sp' : 'uk'}-deductions-dynamic-list`);
+        if (listEl) {
+            listEl.innerHTML = '';
+            const target = country === 'sp' ? appState.spToggles : appState.ukToggles;
+            target.dynamicDeductions.forEach(d => {
+                const div = document.createElement('div');
+                div.style = flexContainerStyle;
+                div.innerHTML = `
+                    <input type="number" step="any" class="input-field" style="${inputStyle}" placeholder="${country === 'sp' ? 'Importe deducción' : 'Deduction amount'}" value="${d.amount}" onchange="updateDeductionVal(${d.id}, this.value)">
+                    <button class="btn-danger" style="${deleteBtnStyle}" onclick="removeExtraItem('deduction', ${d.id}, '${country}')">×</button>
+                `;
+                listEl.appendChild(div);
+            });
+        }
+    });
 }
+window.renderDynamicLists = renderDynamicLists;
 
 export function updateBonusVal(country, id, key, val) {
     const target = country === 'sp' ? appState.spToggles : appState.ukToggles;
     const b = target.dynamicBonus.find(x => x.id === id);
     if (b) b[key] = (key === 'amount') ? (parseFloat(val) || 0) : val;
 }
+window.updateBonusVal = updateBonusVal;
 
 export function updateOTVal(id, val) {
     const o = appState.spToggles.dynamicOT.find(x => x.id === id);
     if (o) o.amount = parseFloat(val) || 0;
 }
+window.updateOTVal = updateOTVal;
 
 export function updateDeductionVal(id, val) {
-    const d = appState.spToggles.dynamicDeductions.find(x => x.id === id);
+    const target = appState.country === 'spain' ? appState.spToggles : appState.ukToggles;
+    const d = target.dynamicDeductions.find(x => x.id === id);
     if (d) d.amount = parseFloat(val) || 0;
 }
+window.updateDeductionVal = updateDeductionVal;
 
 export function setSpainToggle(event, key, val) {
     appState.spToggles[key] = val;
@@ -302,6 +326,7 @@ export function setSpainToggle(event, key, val) {
         getEl('wrapper-sp-meses-trabajo')?.classList.toggle('hidden', val !== 'temp');
     }
 }
+window.setSpainToggle = setSpainToggle;
 
 export function setUKToggle(event, key, val) {
     appState.ukToggles[key] = val;
@@ -320,6 +345,7 @@ export function setUKToggle(event, key, val) {
         if (outside) outside.classList.toggle('hidden', val !== 'outside');
     }
 }
+window.setUKToggle = setUKToggle;
 
 export function setUKPeriods(event, mode, val) {
     appState.ukPeriods[mode] = val;
@@ -332,6 +358,7 @@ export function setUKPeriods(event, mode, val) {
         }
     }
 }
+window.setUKPeriods = setUKPeriods;
 
 export function setHourlyType(event, country, type) {
     if (country === 'uk') {
@@ -348,6 +375,7 @@ export function setHourlyType(event, country, type) {
         if (window.updateUITranslations) window.updateUITranslations();
     }
 }
+window.setHourlyType = setHourlyType;
 
 export function syncUKHoliday(checked) {
     appState.ukToggles['holiday-prorated'] = checked;
@@ -356,14 +384,18 @@ export function syncUKHoliday(checked) {
         if (el) el.checked = checked;
     });
 }
+window.syncUKHoliday = syncUKHoliday;
 
 export function resetAllFields(country) {
+    console.log("Resetting fields for:", country);
     const isES = appState.language === 'es';
     if (!confirm(isES ? '¿Limpiar todos los datos?' : 'Clear all data?')) return;
     location.reload();
 }
+window.resetAllFields = resetAllFields;
 
 export function toggleSeniority2012(val) {
     const wrapper = getEl('wrapper-seniority-2012');
     if (wrapper) wrapper.classList.toggle('hidden', val !== 'unfair');
 }
+window.toggleSeniority2012 = toggleSeniority2012;
