@@ -231,24 +231,32 @@ export function syncUKHoliday(checked) {
 }
 
 export function resetAllFields(country) {
-    console.log("Resetting fields for:", country);
-    const lang = i18n[appState.language];
-    const msg = appState.language === 'es' ? '¿Limpiar todos los datos?' : 'Clear all data?';
+    const isES = appState.language === 'es';
+    const msg = isES ? '¿Limpiar todos los datos?' : 'Clear all data?';
 
     if (!confirm(msg)) return;
 
-    // 1. Vaciado FÍSICO de todos los elementos de formulario
-    document.querySelectorAll('input').forEach(input => {
+    console.log("Forcing deep reset...");
+
+    // 1. Vaciado FÍSICO Y BRUTO de todos los campos
+    const inputs = document.querySelectorAll('input');
+    const selects = document.querySelectorAll('select');
+
+    inputs.forEach(input => {
         if (input.type === 'checkbox') input.checked = false;
-        else input.value = '';
+        else if (input.type === 'number' || input.type === 'text' || input.type === 'email') {
+            input.value = '';
+            // Disparamos evento input para que cualquier listener se entere del cambio
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+        }
     });
 
-    // 2. Reinicio de todos los selectores (dropdowns)
-    document.querySelectorAll('select').forEach(select => {
+    selects.forEach(select => {
         select.selectedIndex = 0;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
     });
 
-    // 3. Limpiar el estado interno de bonus y deducciones
+    // 2. Limpiar el estado interno de bonus y deducciones
     appState.spToggles.dynamicBonus = [];
     appState.spToggles.dynamicEspecie = [];
     appState.spToggles.dynamicOT = [];
@@ -257,8 +265,9 @@ export function resetAllFields(country) {
     appState.ukToggles.dynamicBonus = [];
     appState.ukToggles.dynamicDeductions = [];
 
-    // 4. Navegación limpia (Mejor que reload para olvidar el historial de formularios)
-    window.location.href = window.location.origin + window.location.pathname;
+    // 3. Navegación Limpia con Cache-Busting (Evita que el navegador restaure números)
+    const cleanURL = window.location.origin + window.location.pathname + '?reset=' + Date.now();
+    window.location.replace(cleanURL);
 }
 window.resetAllFields = resetAllFields;
 

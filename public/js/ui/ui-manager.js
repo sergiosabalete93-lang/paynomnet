@@ -378,6 +378,16 @@ export function updatePagasUI() {
 export function setupEventListeners() {
     const getEl = (id) => document.getElementById(id);
 
+    // Botones de Limpieza (Reset) - Prioridad Alta para asegurar su funcionamiento
+    getEl('btn-reset-sp')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        resetAllFields('sp');
+    });
+    getEl('btn-reset-uk')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        resetAllFields('uk');
+    });
+
     getEl('btn-accept-tc')?.addEventListener('click', () => {
         localStorage.setItem('payroll_tc_accepted', 'true');
         getEl('welcome-modal').classList.add('hidden');
@@ -485,10 +495,6 @@ export function setupEventListeners() {
             }, 600);
         }
     });
-
-    // Botones de Limpieza (Reset)
-    getEl('btn-reset-sp')?.addEventListener('click', () => resetAllFields('sp'));
-    getEl('btn-reset-uk')?.addEventListener('click', () => resetAllFields('uk'));
 }
 
 export function checkTC() {
