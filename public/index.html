@@ -223,7 +223,7 @@
         <!-- ESPAÑA -->
         <section id="module-spain" class="country-module active">
             <div class="reset-container" style="margin-bottom: 15px;">
-                <button class="btn-reset-small" onclick="resetAllFields('sp')" id="btn-reset-sp">LIMPIAR / RESET</button>
+                <button class="btn-reset-small" id="btn-reset-sp">LIMPIAR / RESET</button>
             </div>
 
             <div id="spain-annual" class="calc-form active">
@@ -626,11 +626,12 @@
 
         <!-- UK -->
         <section id="module-uk" class="country-module hidden">
+            <div class="reset-container" style="margin-bottom: 15px;">
+                <button class="btn-reset-small" id="btn-reset-uk">CLEAR ALL</button>
+            </div>
+
             <!-- ANNUAL -->
             <div id="uk-annual" class="calc-form active">
-                <div class="reset-container" style="margin-bottom: 15px;">
-                    <button class="btn-reset-small" onclick="resetAllFields('uk')" id="btn-reset-uk">CLEAR ALL</button>
-                </div>
                 <div class="input-group">
                     <label for="uk-annual-gross" id="uk-anual-bruto-label">Annual Base Salary (£) <span class="help-icon" onclick="toggleHelp(event, 'h-mode-annual')">?</span></label>
                     <input type="number" id="uk-annual-gross" class="input-field" placeholder="Base salary (e.g. 35000)" max="10000000000">

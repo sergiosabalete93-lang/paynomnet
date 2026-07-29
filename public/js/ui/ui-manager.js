@@ -1,5 +1,5 @@
 import { i18n } from '../i18n/i18n.js';
-import { resetToDefaultMode } from '../utils/helpers.js';
+import { resetToDefaultMode, resetAllFields } from '../utils/helpers.js';
 import { appState } from '../utils/state.js';
 
 /**
@@ -485,6 +485,10 @@ export function setupEventListeners() {
             }, 600);
         }
     });
+
+    // Botones de Limpieza (Reset)
+    getEl('btn-reset-sp')?.addEventListener('click', () => resetAllFields('sp'));
+    getEl('btn-reset-uk')?.addEventListener('click', () => resetAllFields('uk'));
 }
 
 export function checkTC() {

@@ -3,13 +3,12 @@ import { appState } from './state.js';
 
 /**
  * Módulo de Utilidades Técnicas y Validaciones.
- * Estas funciones son internas y se exportan para ser usadas por otros módulos.
+ * V7 - RESTAURACIÓN TOTAL Y BLINDAJE MÓVIL
  */
 
 export function getEl(id) {
     return document.getElementById(id);
 }
-window.getEl = getEl;
 
 export function parseSafe(id) {
     const el = getEl(id);
@@ -26,12 +25,12 @@ export function parseSafe(id) {
     }
     return parseFloat(val) || 0;
 }
-window.parseSafe = parseSafe;
 
 export function validateForm() {
     let isValid = true;
     const errors = [];
     const lang = i18n[appState.language];
+    if (!lang) return true;
 
     document.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
     document.querySelectorAll('.error-label').forEach(el => el.remove());
@@ -65,47 +64,49 @@ export function validateForm() {
     const c = appState.country;
     const m = appState.mode;
 
-    if (!c) { markGroupError('btn-spain', "Selecciona un país"); return false; }
-    if (!m) { markGroupError('btn-mode-annual', "Selecciona un modo"); return false; }
+    if (!c) { markGroupError('btn-spain', lang.errors?.select_country || "Selecciona un país"); return false; }
+    if (!m) { markGroupError('btn-mode-annual', lang.errors?.select_mode || "Selecciona un modo"); return false; }
 
     if (c === 'spain') {
-        if (m === 'annual' && parseSafe('sp-annual-gross') <= 0) markError('sp-annual-gross', "Sueldo anual requerido");
-        if (m === 'monthly' && parseSafe('sp-monthly-gross') <= 0) markError('sp-monthly-gross', "Sueldo mensual requerido");
+        if (m === 'annual' && parseSafe('sp-annual-gross') <= 0) markError('sp-annual-gross', lang.errors?.annual_req || "Sueldo anual requerido");
+        if (m === 'monthly' && parseSafe('sp-monthly-gross') <= 0) markError('sp-monthly-gross', lang.errors?.monthly_req || "Sueldo mensual requerido");
         if (m === 'hourly') {
-            if (parseSafe('sp-hourly-price') <= 0) markError('sp-hourly-price', "Precio hora requerido");
-            if (parseSafe('sp-hourly-hours') <= 0) markError('sp-hourly-hours', "Horas mensuales requeridas");
+            if (parseSafe('sp-hourly-price') <= 0) markError('sp-hourly-price', lang.errors?.hourly_price_req || "Precio hora requerido");
+            if (parseSafe('sp-hourly-hours') <= 0) markError('sp-hourly-hours', lang.errors?.hourly_hours_req || "Horas requeridas");
         }
-        if (m === 'inverse' && parseSafe('sp-inverse-net') <= 0) markError('sp-inverse-net', "Neto objetivo requerido");
+        if (m === 'inverse' && parseSafe('sp-inverse-net') <= 0) markError('sp-inverse-net', lang.errors?.target_net_req || "Neto objetivo requerido");
         if (m === 'dismissal') {
-            if (parseSafe('sp-dismissal-salary') <= 0) markError('sp-dismissal-salary', "Salario requerido");
-            if (parseSafe('sp-dismissal-years') <= 0) markError('sp-dismissal-years', "Años requeridos");
+            if (parseSafe('sp-dismissal-salary') <= 0) markError('sp-dismissal-salary', lang.errors?.salary_req || "Salario requerido");
+            if (parseSafe('sp-dismissal-years') <= 0) markError('sp-dismissal-years', lang.errors?.years_req || "Años requeridos");
         }
-        if (appState.spToggles.pagas === 0) markGroupError('sp-pagas-tot-' + (m === 'dismissal' ? 'annual' : m), "Selecciona número de pagas");
-        if (!appState.spToggles.contrato) markGroupError('btn-cont-indef', "Selecciona tipo contrato");
+        if (appState.spToggles.pagas === 0) markGroupError('sp-pagas-tot-' + (m === 'dismissal' ? 'annual' : m), lang.errors?.pagas_req || "Selecciona número de pagas");
+        if (!appState.spToggles.contrato) markGroupError('btn-cont-indef', lang.errors?.contract_req || "Selecciona tipo contrato");
     } else {
-        if (m === 'annual' && parseSafe('uk-annual-gross') <= 0) markError('uk-annual-gross', "Annual salary required");
-        if (m === 'monthly' && parseSafe('uk-monthly-gross') <= 0) markError('uk-monthly-gross', "Monthly salary required");
+        if (m === 'annual' && parseSafe('uk-annual-gross') <= 0) markError('uk-annual-gross', lang.errors?.annual_req || "Annual salary required");
+        if (m === 'monthly' && parseSafe('uk-monthly-gross') <= 0) markError('uk-monthly-gross', lang.errors?.monthly_req || "Monthly salary required");
         if (m === 'hourly') {
-            if (parseSafe('uk-hourly-rate') <= 0) markError('uk-hourly-rate', "Hourly rate required");
-            if (parseSafe('uk-hourly-hours') <= 0) markError('uk-hourly-hours', "Hours required");
+            if (parseSafe('uk-hourly-rate') <= 0) markError('uk-hourly-rate', lang.errors?.hourly_price_req || "Hourly rate required");
+            if (parseSafe('uk-hourly-hours') <= 0) markError('uk-hourly-hours', lang.errors?.hourly_hours_req || "Hours required");
         }
-        if (m === 'inverse' && parseSafe('uk-inverse-net') <= 0) markError('uk-inverse-net', "Target net required");
-        if (m === 'ir35' && parseSafe('uk-ir35-rate') <= 0) markError('uk-ir35-rate', "Assignment rate required");
+        if (m === 'inverse' && parseSafe('uk-inverse-net') <= 0) markError('uk-inverse-net', lang.errors?.target_net_req || "Target net required");
+        if (m === 'ir35' && parseSafe('uk-ir35-rate') <= 0) markError('uk-ir35-rate', lang.errors?.target_net_req || "Assignment rate required");
 
-        if (m === 'hourly' && !appState.ukHourlyFreq) markGroupError('btn-uk-weekly', "Select weekly or monthly");
-        if (appState.ukPeriods[m] === 0 && m !== 'dismissal' && m !== 'ir35' && m !== 'hourly') markGroupError('uk-pay-periods-label', "Select pay periods");
+        if (m === 'hourly' && !appState.ukHourlyFreq) markGroupError('btn-uk-weekly', lang.errors?.uk_hourly_freq || "Select weekly or monthly");
+        if (appState.ukPeriods[m] === 0 && m !== 'dismissal' && m !== 'ir35' && m !== 'hourly') markGroupError('uk-pay-periods-label', lang.errors?.uk_periods_req || "Select pay periods");
     }
 
     if (!isValid && errors.length > 0) errors[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
     return isValid;
 }
-window.validateForm = validateForm;
 
 export function resetToDefaultMode() {
     const btn = document.getElementById('btn-mode-annual');
     if (btn) btn.click();
 }
-window.resetToDefaultMode = resetToDefaultMode;
+
+/**
+ * ACCIONES DE UI Y MOTOR DINÁMICO
+ */
 
 export function toggleHelp(event, id) {
     if (event) event.stopPropagation();
@@ -113,13 +114,28 @@ export function toggleHelp(event, id) {
     if (!el || !el.textContent || el.textContent.trim() === "") return;
     el.classList.toggle('visible');
 }
-window.toggleHelp = toggleHelp;
 
 export function updateEspecieVal(id, val) {
     const e = appState.spToggles.dynamicEspecie.find(x => x.id === id);
     if (e) e.amount = parseFloat(val) || 0;
 }
-window.updateEspecieVal = updateEspecieVal;
+
+export function updateBonusVal(country, id, key, val) {
+    const target = country === 'sp' ? appState.spToggles : appState.ukToggles;
+    const b = target.dynamicBonus.find(x => x.id === id);
+    if (b) b[key] = (key === 'amount') ? (parseFloat(val) || 0) : val;
+}
+
+export function updateOTVal(id, val) {
+    const o = appState.spToggles.dynamicOT.find(x => x.id === id);
+    if (o) o.amount = parseFloat(val) || 0;
+}
+
+export function updateDeductionVal(id, val) {
+    const target = appState.country === 'spain' ? appState.spToggles : appState.ukToggles;
+    const d = target.dynamicDeductions.find(x => x.id === id);
+    if (d) d.amount = parseFloat(val) || 0;
+}
 
 export function setSpainPagas(event, val) {
     if (event) {
@@ -137,25 +153,133 @@ export function setSpainPagas(event, val) {
     }
     if (window.updatePagasUI) window.updatePagasUI();
 }
-window.setSpainPagas = setSpainPagas;
 
 export function setSpainProrrateadas(val) {
     appState.spToggles.pagas_prorrateadas = parseInt(val);
     if (window.updatePagasUI) window.updatePagasUI();
 }
-window.setSpainProrrateadas = setSpainProrrateadas;
+
+export function setSpainToggle(event, key, val) {
+    appState.spToggles[key] = val;
+    if (event) {
+        const btn = event.target.closest('button');
+        if (btn) {
+            const parent = btn.parentNode;
+            parent.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+    }
+    if (key === 'contrato') {
+        const rateInput = getEl('sp-rate-unemployment');
+        if (rateInput) rateInput.value = (val === 'temp') ? '1.60' : '1.55';
+        getEl('wrapper-sp-meses-trabajo')?.classList.toggle('hidden', val !== 'temp');
+    }
+}
+
+export function setUKToggle(event, key, val) {
+    appState.ukToggles[key] = val;
+    if (event) {
+        const btn = event.target.closest('button');
+        if (btn) {
+            const parent = btn.parentNode;
+            parent.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+    }
+    if (key === 'ir35-type') {
+        const inside = getEl('wrapper-uk-inside-only');
+        const outside = getEl('wrapper-uk-outside-only');
+        if (inside) inside.classList.toggle('hidden', val !== 'inside');
+        if (outside) outside.classList.toggle('hidden', val !== 'outside');
+    }
+}
+
+export function setUKPeriods(event, mode, val) {
+    appState.ukPeriods[mode] = val;
+    if (event) {
+        const btn = event.target.closest('button');
+        if (btn) {
+            const parent = btn.parentNode;
+            parent.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+    }
+}
+
+export function setHourlyType(event, country, type) {
+    if (country === 'uk') {
+        appState.ukHourlyFreq = type;
+        if (event) {
+            const btn = event.target.closest('button');
+            if (btn) {
+                btn.parentNode.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            }
+        }
+        const config = getEl('uk-hourly-monthly-config');
+        if (config) config.style.display = type === 'monthly' ? 'block' : 'none';
+        if (window.updateUITranslations) window.updateUITranslations();
+    }
+}
+
+export function syncUKHoliday(checked) {
+    appState.ukToggles['holiday-prorated'] = checked;
+    ['ann', 'mon', 'hou', 'inv', 'ir35'].forEach(s => {
+        const el = getEl(`uk-holiday-prorated-${s}`);
+        if (el) el.checked = checked;
+    });
+}
+
+export function resetAllFields(country) {
+    console.log("Resetting fields for:", country);
+    const lang = i18n[appState.language];
+    const msg = appState.language === 'es' ? '¿Limpiar todos los datos?' : 'Clear all data?';
+
+    if (!confirm(msg)) return;
+
+    // 1. Vaciado FÍSICO de todos los elementos de formulario
+    document.querySelectorAll('input').forEach(input => {
+        if (input.type === 'checkbox') input.checked = false;
+        else input.value = '';
+    });
+
+    // 2. Reinicio de todos los selectores (dropdowns)
+    document.querySelectorAll('select').forEach(select => {
+        select.selectedIndex = 0;
+    });
+
+    // 3. Limpiar el estado interno de bonus y deducciones
+    appState.spToggles.dynamicBonus = [];
+    appState.spToggles.dynamicEspecie = [];
+    appState.spToggles.dynamicOT = [];
+    appState.spToggles.dynamicDeductions = [];
+
+    appState.ukToggles.dynamicBonus = [];
+    appState.ukToggles.dynamicDeductions = [];
+
+    // 4. Navegación limpia (Mejor que reload para olvidar el historial de formularios)
+    window.location.href = window.location.origin + window.location.pathname;
+}
+window.resetAllFields = resetAllFields;
+
+export function toggleSeniority2012(val) {
+    const wrapper = getEl('wrapper-seniority-2012');
+    if (wrapper) wrapper.classList.toggle('hidden', val !== 'unfair');
+}
 
 export function toggleRatesConfig() {
     const el = getEl('sp-rates-config');
     if (el) el.classList.toggle('hidden');
 }
-window.toggleRatesConfig = toggleRatesConfig;
 
 export function toggleBasesConfig() {
     const el = getEl('sp-bases-config');
     if (el) el.classList.toggle('hidden');
 }
-window.toggleBasesConfig = toggleBasesConfig;
+
+/**
+ * LÓGICA DINÁMICA (Añadir/Quitar/Pintar)
+ */
 
 export function addExtraItem(country, type, suffix) {
     const target = country === 'sp' ? appState.spToggles : appState.ukToggles;
@@ -174,9 +298,8 @@ export function addExtraItem(country, type, suffix) {
         const id = Date.now();
         target.dynamicDeductions.push({ id, amount: 0 });
     }
-    if (window.renderDynamicLists) window.renderDynamicLists();
+    renderDynamicLists();
 }
-window.addExtraItem = addExtraItem;
 
 export function removeExtraItem(type, id, country = 'sp') {
     const target = country === 'sp' ? appState.spToggles : appState.ukToggles;
@@ -189,9 +312,8 @@ export function removeExtraItem(type, id, country = 'sp') {
     } else if (type === 'ot' && country === 'sp') {
         appState.spToggles.dynamicOT = appState.spToggles.dynamicOT.filter(o => o.id !== id);
     }
-    if (window.renderDynamicLists) window.renderDynamicLists();
+    renderDynamicLists();
 }
-window.removeExtraItem = removeExtraItem;
 
 export function renderDynamicLists() {
     // Estilo común para arreglar desbordamiento en móviles
@@ -288,114 +410,3 @@ export function renderDynamicLists() {
         }
     });
 }
-window.renderDynamicLists = renderDynamicLists;
-
-export function updateBonusVal(country, id, key, val) {
-    const target = country === 'sp' ? appState.spToggles : appState.ukToggles;
-    const b = target.dynamicBonus.find(x => x.id === id);
-    if (b) b[key] = (key === 'amount') ? (parseFloat(val) || 0) : val;
-}
-window.updateBonusVal = updateBonusVal;
-
-export function updateOTVal(id, val) {
-    const o = appState.spToggles.dynamicOT.find(x => x.id === id);
-    if (o) o.amount = parseFloat(val) || 0;
-}
-window.updateOTVal = updateOTVal;
-
-export function updateDeductionVal(id, val) {
-    const target = appState.country === 'spain' ? appState.spToggles : appState.ukToggles;
-    const d = target.dynamicDeductions.find(x => x.id === id);
-    if (d) d.amount = parseFloat(val) || 0;
-}
-window.updateDeductionVal = updateDeductionVal;
-
-export function setSpainToggle(event, key, val) {
-    appState.spToggles[key] = val;
-    if (event) {
-        const btn = event.target.closest('button');
-        if (btn) {
-            const parent = btn.parentNode;
-            parent.querySelectorAll('button').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-        }
-    }
-    if (key === 'contrato') {
-        const rateInput = getEl('sp-rate-unemployment');
-        if (rateInput) rateInput.value = (val === 'temp') ? '1.60' : '1.55';
-        getEl('wrapper-sp-meses-trabajo')?.classList.toggle('hidden', val !== 'temp');
-    }
-}
-window.setSpainToggle = setSpainToggle;
-
-export function setUKToggle(event, key, val) {
-    appState.ukToggles[key] = val;
-    if (event) {
-        const btn = event.target.closest('button');
-        if (btn) {
-            const parent = btn.parentNode;
-            parent.querySelectorAll('button').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-        }
-    }
-    if (key === 'ir35-type') {
-        const inside = getEl('wrapper-uk-inside-only');
-        const outside = getEl('wrapper-uk-outside-only');
-        if (inside) inside.classList.toggle('hidden', val !== 'inside');
-        if (outside) outside.classList.toggle('hidden', val !== 'outside');
-    }
-}
-window.setUKToggle = setUKToggle;
-
-export function setUKPeriods(event, mode, val) {
-    appState.ukPeriods[mode] = val;
-    if (event) {
-        const btn = event.target.closest('button');
-        if (btn) {
-            const parent = btn.parentNode;
-            parent.querySelectorAll('button').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-        }
-    }
-}
-window.setUKPeriods = setUKPeriods;
-
-export function setHourlyType(event, country, type) {
-    if (country === 'uk') {
-        appState.ukHourlyFreq = type;
-        if (event) {
-            const btn = event.target.closest('button');
-            if (btn) {
-                btn.parentNode.querySelectorAll('button').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-            }
-        }
-        const config = getEl('uk-hourly-monthly-config');
-        if (config) config.style.display = type === 'monthly' ? 'block' : 'none';
-        if (window.updateUITranslations) window.updateUITranslations();
-    }
-}
-window.setHourlyType = setHourlyType;
-
-export function syncUKHoliday(checked) {
-    appState.ukToggles['holiday-prorated'] = checked;
-    ['ann', 'mon', 'hou', 'inv', 'ir35'].forEach(s => {
-        const el = getEl(`uk-holiday-prorated-${s}`);
-        if (el) el.checked = checked;
-    });
-}
-window.syncUKHoliday = syncUKHoliday;
-
-export function resetAllFields(country) {
-    console.log("Resetting fields for:", country);
-    const isES = appState.language === 'es';
-    if (!confirm(isES ? '¿Limpiar todos los datos?' : 'Clear all data?')) return;
-    location.reload();
-}
-window.resetAllFields = resetAllFields;
-
-export function toggleSeniority2012(val) {
-    const wrapper = getEl('wrapper-seniority-2012');
-    if (wrapper) wrapper.classList.toggle('hidden', val !== 'unfair');
-}
-window.toggleSeniority2012 = toggleSeniority2012;
